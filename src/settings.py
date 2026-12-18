@@ -1,35 +1,35 @@
-from pydantic import BaseModel, Field, SecretStr
+from pydantic import AnyHttpUrl, BaseModel, Field, PositiveInt, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class DeepSeekSettings(BaseModel):
     api_key: SecretStr = Field(..., description="Deepseek API")
-    max_connections: int = 5
+    max_connections: PositiveInt = 5
 
 
 class MinioSettings(BaseModel):
-    endpoint: str = Field(..., description="Minio endpoint")
+    endpoint: AnyHttpUrl = Field(..., description="Minio endpoint")
     access_key: SecretStr = Field(..., description="Minio access key")
     secret_key: SecretStr = Field(..., description="Minio secret key")
     region_name: str = Field(..., description="Minio region")
     bucket: str = Field(..., description="Minio bucket")
     timeout: int = Field(..., description="Minio timeout")
     reading_timeout: int = Field(..., description="Minio reading timeout")
-    max_connections: int = Field(..., description="Minio max connections")
+    max_connections: PositiveInt = Field(..., description="Minio max connections")
 
 
 class UnsplashSettings(BaseModel):
     api_key: SecretStr = Field(..., description="Unsplash API")
-    max_connections: int = 5
+    max_connections: PositiveInt = 5
     timeout: int = 20
 
 
 class GotenbergSettings(BaseModel):
-    base_url: str = Field(..., description="Gotenberg API")
-    screenshot_width: int = Field(..., description="Gotenberg screenshot width")
+    base_url: AnyHttpUrl = Field(..., description="Gotenberg API")
+    screenshot_width: PositiveInt = Field(..., description="Gotenberg screenshot width")
     screenshot_format: str = Field(..., description="Gotenberg screenshot format")
     wait_delay: int = Field(..., description="Gotenberg wait delay")
-    max_connections: int = Field(..., description="Gotenberg max connections")
+    max_connections: PositiveInt = Field(..., description="Gotenberg max connections")
     timeout: int = Field(..., description="Gotenberg timeout")
     animation_timeout: int = Field(..., description="Gotenberg animation timeout")
 

@@ -17,7 +17,9 @@ async def upload_html(client, bucket: str, site_id: int, html: str) -> None:
     )
 
 
-async def upload_screenshot(client, bucket: str, site_id: int, screenshot: bytes, screenshot_format: str) -> None:
+async def upload_screenshot(
+    client, bucket: str, site_id: int, screenshot: bytes, screenshot_format: str,
+) -> None:
     await client.put_object(
         Bucket=bucket,
         Key=f"sites/{site_id}/screenshot_{site_id}.{screenshot_format}",
@@ -27,7 +29,9 @@ async def upload_screenshot(client, bucket: str, site_id: int, screenshot: bytes
     )
 
 
-async def upload_prompt_and_title(client, bucket: str, site_id: int, prompt: str, title: str) -> None:
+async def upload_prompt_and_title(
+    client, bucket: str, site_id: int, prompt: str, title: str,
+) -> None:
     await client.put_object(
         Bucket=bucket,
         Key=f"{site_id}_prompt.txt",
