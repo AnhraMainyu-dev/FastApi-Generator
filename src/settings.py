@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import AnyHttpUrl, BaseModel, Field, PositiveInt, SecretStr
+from pydantic import AnyHttpUrl, BaseModel, Field, PositiveFloat, PositiveInt, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -32,7 +32,7 @@ class GotenbergSettings(BaseModel):
     screenshot_format: Literal["png", "jpeg", "webp"] = Field(
         ..., description="Gotenberg screenshot format",
     )
-    wait_delay: int = Field(..., description="Gotenberg wait delay")
+    wait_delay: PositiveFloat = Field(..., description="Gotenberg wait delay")
     max_connections: PositiveInt = Field(..., description="Gotenberg max connections")
     timeout: int = Field(..., description="Gotenberg timeout")
     animation_timeout: int = Field(..., description="Gotenberg animation timeout")
