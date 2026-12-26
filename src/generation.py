@@ -6,7 +6,11 @@ from settings import Settings
 
 
 async def generate_screenshot(
-    client, html: str, width: int, screenshot_format: str, wait_delay: int,
+    client,
+    html: str,
+    width: int,
+    screenshot_format: str,
+    wait_delay: int,
 ) -> bytes:
     request = ScreenshotHTMLRequest(
         index_html=html,

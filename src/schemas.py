@@ -4,7 +4,8 @@ from typing import Annotated
 from pydantic import AnyHttpUrl, BaseModel, ConfigDict, EmailStr, Field
 
 SiteTitle = Annotated[
-    str, Field(min_length=3, max_length=100, description="Название сайта"),
+    str,
+    Field(min_length=3, max_length=100, description="Название сайта"),
 ]
 
 
@@ -12,7 +13,9 @@ class UserProfile(BaseModel):
     username: str = Field(..., max_length=254, description="Юзернейм")
     updated_at: datetime = Field(..., alias="updatedAt", description="Дата обновления")
     registered_at: datetime = Field(
-        ..., alias="registeredAt", description="Дата регистрации",
+        ...,
+        alias="registeredAt",
+        description="Дата регистрации",
     )
     profile_id: int = Field(..., alias="profileId", description="ID профиля")
     email: EmailStr = Field(..., description="Электронный адрес")

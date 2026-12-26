@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import AnyHttpUrl, BaseModel, Field, PositiveInt, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -27,7 +29,9 @@ class UnsplashSettings(BaseModel):
 class GotenbergSettings(BaseModel):
     base_url: AnyHttpUrl = Field(..., description="Gotenberg API")
     screenshot_width: PositiveInt = Field(..., description="Gotenberg screenshot width")
-    screenshot_format: str = Field(..., description="Gotenberg screenshot format")
+    screenshot_format: Literal["png", "jpeg", "webp"] = Field(
+        ..., description="Gotenberg screenshot format",
+    )
     wait_delay: int = Field(..., description="Gotenberg wait delay")
     max_connections: PositiveInt = Field(..., description="Gotenberg max connections")
     timeout: int = Field(..., description="Gotenberg timeout")
